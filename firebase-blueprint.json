@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "photographer": {
+      "title": "Photographer",
+      "description": "A professional photographer available for hire.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "bio": { "type": "string" },
+        "specialty": { "type": "string", "enum": ["Wedding", "Events", "Street", "Portrait", "Corporate", "Candid"] },
+        "dailyRate": { "type": "number" },
+        "profileImage": { "type": "string", "format": "uri" },
+        "rating": { "type": "number" },
+        "portfolio": { 
+          "type": "array",
+          "items": { "type": "string", "format": "uri" }
+        },
+        "location": { "type": "string" }
+      },
+      "required": ["name", "specialty", "dailyRate"]
+    },
+    "booking": {
+      "title": "Booking",
+      "description": "A one-day photography booking.",
+      "type": "object",
+      "properties": {
+        "photographerId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled"] },
+        "totalAmount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["photographerId", "clientId", "date", "status", "totalAmount", "createdAt"]
+    },
+    "notification": {
+      "title": "Notification",
+      "description": "An in-app notification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["info", "success", "booking_update"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "message", "read", "createdAt"]
+    },
+    "favorite": {
+      "title": "Favorite",
+      "description": "A bookmarked photographer.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "photographerId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "photographerId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/photographers/{photographerId}": {
+      "schema": "photographer",
+      "description": "Collection of available photographers."
+    },
+    "/bookings/{bookingId}": {
+      "schema": "booking",
+      "description": "User bookings."
+    },
+    "/notifications/{notificationId}": {
+      "schema": "notification",
+      "description": "User notifications."
+    },
+    "/favorites/{favoriteId}": {
+      "schema": "favorite",
+      "description": "User's favorited photographers."
+    }
+  }
+}
